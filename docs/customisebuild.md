@@ -88,8 +88,8 @@ covers the website command in detail.
 
 \index{Build!Diagram and maths rendering} needs no npm packages or browser for
 the PDF. Prodockit downloads and verifies project-local Mermaid and MathJax
-runtimes on first use. PDF maths needs Node.js on `PATH` to run MathJax's SVG
-adapter; the website uses Zensical's MathJax configuration and a browser CDN.
+runtimes on first use. For PDF maths, Prodockit also prepares a pinned Node.js
+executable in the project cache. The website loads MathJax in the browser.
 
 To prepare all PDF components ahead of the first build, run:
 
@@ -97,8 +97,7 @@ To prepare all PDF components ahead of the first build, run:
 pdk pdf --prepare all
 ```
 
-A document with no maths does not need Node.js for PDF rendering. Ordinary
-`pdk pdf` prepares only the components it uses.
+An ordinary `pdk pdf` build prepares only the components the document uses.
 
 !!! warning "Inspect the output, not only the exit code"
     Missing renderers can leave Mermaid definitions or TeX source visible in

@@ -67,9 +67,6 @@ jobs:
         with:
           # One source of truth for local tooling and both CI hosts.
           python-version-file: .python-version
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "22"
       # The image's mirrorlist puts `azure.archive.ubuntu.com` first. When
       # that host is down - it was, repeatedly, on 2026-08-18, and it held
       # this workflow for eleven minutes before anyone noticed - apt spends

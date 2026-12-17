@@ -35,8 +35,8 @@ For anything beyond a small fix (typos, broken links), please open an issue firs
    MathJax configuration and Zensical's browser runtime, without npm.
 5. Make a clean, strict website build with `zensical build --clean --strict`.
    If your change affects the PDF, run `pdk pdf` afterwards. It reads the
-   completed site and prepares project-local renderers on first use. PDF maths
-   requires Node.js on `PATH`; no npm packages or browser are required.
+   completed site and prepares project-local renderers on first use, including
+   the pinned Node.js runtime for PDF maths.
 
 ## Making a change
 

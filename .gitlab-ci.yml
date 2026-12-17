@@ -33,7 +33,7 @@ pages:
     PIP_NO_CACHE_DIR: "1"
   cache:
     key:
-      prefix: "${CI_JOB_IMAGE}-pdk-pdf-0.81.0"
+      prefix: "${CI_JOB_IMAGE}-pdk-pdf-0.100.0"
       files:
         - pdk-pdf.toml
         - pdf-requirements.txt
@@ -52,8 +52,6 @@ pages:
     # - it needs the files installed to embed them, and silently substitutes
     # a generic font rather than erroring if they are missing.
     - apt-get install -y libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz-subset0 fontconfig fonts-inter fonts-jetbrains-mono
-    - curl -fsSL https://deb.nodesource.com/setup_22.x | bash -
-    - apt-get install -y nodejs
     - pip install -r requirements.txt -r testrequirements.txt
     - pdk pdf --prepare all
     # Fail early when the Python environment, project inputs or complete
