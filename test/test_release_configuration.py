@@ -43,7 +43,7 @@ def test_required_tool_versions_match_the_supported_renderers() -> None:
 
     versions = tomllib.loads(_text(".prodockit-toolchain.toml"))["versions"]
     pdf_requirements = _text("pdf-requirements.txt")
-    assert f"prodockit>={versions['prodockit']}" in requirements
+    assert f"prodockit[portable]>={versions['prodockit']}" in requirements
     assert f"prodockit[testing]>={versions['prodockit']}" in test_requirements
     assert "prodockit[index]" not in requirements
     assert "weasyprint" not in requirements
@@ -64,7 +64,7 @@ def test_reviewed_template_release_and_pdf_cache_are_recorded() -> None:
         "applied_release": "0.0.75",
     }
     versions = tomllib.loads(_text(".prodockit-toolchain.toml"))["versions"]
-    assert versions["prodockit"] == "0.81.0"
+    assert versions["prodockit"] == "0.100.0"
     assert f"pdk-pdf-{versions['prodockit']}" in _text(".gitlab-ci.yml")
     # Keep the guide's existing release redeploy rather than adding the
     # template's second workflow, which would deploy twice for one release.
@@ -242,7 +242,7 @@ def test_guide_uses_native_zensical_site_and_release_variables() -> None:
     assert "{{ git.short_tag }}" in home
     assert "{{ config.site_name }}" in customise
     assert "release tag" not in macro_module
-    assert "word count, repo URL" in macro_module
+    assert "from prodockit.zensical_macros import define_env as define_env" in macro_module
     assert "`git.short_tag`" in workflows
 
 
@@ -466,9 +466,7 @@ def test_surrey_guidance_is_hidden_from_the_standard_guide() -> None:
     )
 
 
-def test_edit_measurement_badges_use_stable_codes_only_for_surrey() -> None:
-    from macros import _detect_is_surrey
-
+def test_edit_measurement_badges_use_stable_codes_only_for_surrey(surrey_branding) -> None:
     source = _text("docs/startediting.md")
     expected = {
         "M2.1": "protected pull or merge request route",
@@ -539,18 +537,16 @@ def test_edit_measurement_badges_use_stable_codes_only_for_surrey() -> None:
 
     page = BeautifulSoup(_text("public/startediting/index.html"), "html.parser")
     heading = page.select_one("#development-measurements")
-    assert (heading is not None) == _detect_is_surrey()
-    assert (page.select_one("#figure-development-checkpoints") is not None) == _detect_is_surrey()
-    assert (page.select_one("#table-development-measurements") is not None) == _detect_is_surrey()
+    assert (heading is not None) == surrey_branding
+    assert (page.select_one("#figure-development-checkpoints") is not None) == surrey_branding
+    assert (page.select_one("#table-development-measurements") is not None) == surrey_branding
     if heading is not None:
         image = page.select_one("#figure-development-checkpoints img")
         assert image is not None
         assert all(label in image["alt"] for label in ("20%", "50%", "80%", "submission"))
 
 
-def test_initial_template_configuration_is_surrey_only_and_in_order() -> None:
-    from macros import _detect_is_surrey
-
+def test_initial_template_configuration_is_surrey_only_and_in_order(surrey_branding) -> None:
     source = _text("docs/startediting.md")
     edit = source.index("### Edit and review the Markdown file in Visual Studio Code")
     start = source.index("{% if is_surrey %}\n### Perform initial template configuration")
@@ -592,7 +588,7 @@ def test_initial_template_configuration_is_surrey_only_and_in_order() -> None:
 
     page = BeautifulSoup(_text("public/startediting/index.html"), "html.parser")
     heading = page.select_one("#perform-initial-template-configuration")
-    assert (heading is not None) == _detect_is_surrey()
+    assert (heading is not None) == surrey_branding
     if heading is not None:
         steps = heading.find_next("ol", class_="prodockit-steps")
         assert steps is not None
@@ -825,12 +821,10 @@ def test_edit_section_follows_the_author_workflow() -> None:
     assert '=== "Merge locally"' not in editing
 
 
-def test_protection_section_is_absent_only_on_surrey_site() -> None:
-    from macros import _detect_is_surrey
-
+def test_protection_section_is_absent_only_on_surrey_site(surrey_branding) -> None:
     source = _text("docs/startediting.md")
     page = BeautifulSoup(_text("public/startediting/index.html"), "html.parser")
-    is_surrey = _detect_is_surrey()
+    is_surrey = surrey_branding
 
     assert "#check-that-main-is-protected" not in source
     assert "[10.2.1 Raise an issue](#raise-the-issue-and-create-a-branch)" in source

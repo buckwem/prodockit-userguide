@@ -1,9 +1,9 @@
-# Source: buckwem/prodockit-extensions, release 0.74.3.
+# Source: buckwem/prodockit-extensions, the 0.100.0 release candidate.
 # Refresh only after reviewing the upstream Getting started navigation and
 # running the source verification and both build variants.
 repository = "https://github.com/buckwem/prodockit-extensions"
-revision = "28756ee568086268de9b6dbb8c1aac34e5cd0751"
-version = "0.74.3"
+revision = "4bd3b4751580021b4bd8f17d7bc625ab5f655823"
+version = "0.100.0"
 assets = [
   "assets/diagrams/1.1-prodockit-output-relationship.png",
   "assets/diagrams/2.1-installation-approaches.png",

@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def test_snapshot_is_complete_and_pinned() -> None:
     data = surrey.manifest()
     surrey.verify_snapshot(data)
-    assert data["version"] == "0.74.3"
+    assert data["version"] == "0.100.0"
     assert len(data["revision"]) == 40
     assert len(data["pages"]) == 7
     assert data["pages"][0]["path"] == "gettingstarted.md"
@@ -166,11 +166,9 @@ def test_built_surrey_pages_have_local_targets_and_assets() -> None:
                 assert destination.find(id=unquote(parsed.fragment)) is not None, (html, url)
 
 
-def test_imported_pages_render_the_selected_host_text() -> None:
+def test_imported_pages_render_the_selected_host_text(surrey_branding) -> None:
     if not (ROOT / "zensical.toml").read_text(encoding="utf-8").startswith(surrey.START_MARKER):
         return  # The GitHub site publishes the canonical summary, not these pages.
-
-    from macros import _detect_is_surrey
 
     def article(page: str) -> BeautifulSoup:
         html = ROOT / "public" / page / "index.html"
@@ -185,7 +183,7 @@ def test_imported_pages_render_the_selected_host_text() -> None:
     manual = article("manual-install").get_text(" ", strip=True)
     troubleshooting = article("troubleshooting-installs").get_text(" ", strip=True)
 
-    if _detect_is_surrey():
+    if surrey_branding:
         assert "Coursework with a prepared repository" in choose
         assert "This stage publishes your working local site on Surrey GitLab Pages." in adopt
         assert "This stage publishes your working local site on GitHub Pages or GitLab Pages." not in adopt
@@ -203,13 +201,11 @@ def test_imported_pages_render_the_selected_host_text() -> None:
         assert "Check the connection to Surrey GitLab" not in troubleshooting
 
 
-def test_imported_pdf_renders_the_selected_host_text() -> None:
+def test_imported_pdf_renders_the_selected_host_text(surrey_branding) -> None:
     if not (ROOT / "zensical.toml").read_text(encoding="utf-8").startswith(surrey.START_MARKER):
         return  # The canonical GitHub PDF has no imported section.
 
     import pymupdf
-
-    from macros import _detect_is_surrey
 
     pdf = ROOT / "docs/site_documentation.pdf"
     assert pdf.is_file()
@@ -217,6 +213,6 @@ def test_imported_pdf_renders_the_selected_host_text() -> None:
         text = " ".join(page.get_text() for page in document)
 
     assert "Buy me a coffee" not in text
-    assert ("Coursework with a prepared repository" in text) == _detect_is_surrey()
-    assert ("Surrey GitLab Pages" in text) == _detect_is_surrey()
-    assert ("GitHub Pages or GitLab Pages" in text) != _detect_is_surrey()
+    assert ("Coursework with a prepared repository" in text) == surrey_branding
+    assert ("Surrey GitLab Pages" in text) == surrey_branding
+    assert ("GitHub Pages or GitLab Pages" in text) != surrey_branding
