@@ -116,7 +116,7 @@ jobs:
       # row matching whichever remote this checkout is published from -
       # was sync_repo_icon.py, now provided by prodockit itself (#27).
       - run: prodockit sync-repo
-      - run: zensical build --clean --strict
+      - run: pdk build --clean --strict
       # The PDF renderer consumes the completed website and then mirrors the
       # finished PDF into public/ without rebuilding or cleaning the site.
       - run: prodockit pdf
@@ -140,7 +140,7 @@ jobs:
           python tools/canonical_site_config.py zensical.toml .zensical-canonical.toml "$GOOGLE_ANALYTICS_ID"
       - name: Build the canonical User Guide website
         if: github.repository == 'buckwem/prodockit-userguide'
-        run: zensical build --config-file .zensical-canonical.toml --clean --strict
+        run: pdk build --config-file .zensical-canonical.toml --clean --strict
       - name: Verify the canonical consent controls
         if: github.repository == 'buckwem/prodockit-userguide'
         run: python tools/check_canonical_site.py public/index.html

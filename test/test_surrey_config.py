@@ -58,11 +58,11 @@ def test_gitlab_build_prepares_surrey_source_for_both_outputs() -> None:
     assert "GOOGLE_ANALYTICS_ID" not in pipeline
     assert "python tools/surrey_getting_started.py verify" in pipeline
     assert "python tools/surrey_getting_started.py prepare" in pipeline
-    assert "zensical build --clean --strict" in pipeline
+    assert "pdk build --clean --strict" in pipeline
     assert "prodockit pdf" in pipeline
     assert pipeline.index("python tools/surrey_getting_started.py prepare") < pipeline.index(
-        "zensical build --clean --strict"
+        "pdk build --clean --strict"
     )
-    assert pipeline.index("zensical build --clean --strict") < pipeline.index(
+    assert pipeline.index("pdk build --clean --strict") < pipeline.index(
         "prodockit pdf"
     )

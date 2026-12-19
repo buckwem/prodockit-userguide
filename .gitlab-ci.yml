@@ -2,8 +2,8 @@
 # SPDX-License-Identifier: MIT
 
 # GitLab Pages counterpart of .github/workflows/docs.yml, so this guide can
-# be mirrored to a GitLab instance (including Surrey's, which the is_surrey
-# branding in macros.py detects from CI_SERVER_HOST).
+# be mirrored to a GitLab instance (including Surrey's, where the declarative
+# branding profile uses CI_SERVER_HOST).
 #
 # Kept deliberately in step with the GitHub workflow - see the User Guide's
 # own build chapter and prodockit's Continuous integration page for why each
@@ -77,7 +77,7 @@ pages:
     # prepared tree and navigation as the website.
     - python tools/surrey_getting_started.py verify
     - python tools/surrey_getting_started.py prepare
-    - zensical build --clean --strict
+    - pdk build --clean --strict
     # The PDF consumes this completed analytics-free site, then adds the
     # finished file to public/ without another Zensical build.
     - prodockit pdf

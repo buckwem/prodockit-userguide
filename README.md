@@ -46,7 +46,7 @@ The exact supported renderer combination is recorded in `.prodockit-toolchain.to
 python3.14 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-zensical serve
+pdk serve
 ```
 
 On Windows, create the environment with `py -3.14 -m venv .venv` and activate

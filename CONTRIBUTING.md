@@ -31,9 +31,9 @@ For anything beyond a small fix (typos, broken links), please open an issue firs
    ```bash
    python -m pip install -r requirements.txt
    ```
-4. Preview the site locally: `zensical serve`. Website maths uses the committed
+4. Preview the site locally: `pdk serve`. Website maths uses the committed
    MathJax configuration and Zensical's browser runtime, without npm.
-5. Make a clean, strict website build with `zensical build --clean --strict`.
+5. Make a clean, strict website build with `pdk build --clean --strict`.
    If your change affects the PDF, run `pdk pdf` afterwards. It reads the
    completed site and prepares project-local renderers on first use, including
    the pinned Node.js runtime for PDF maths.
@@ -42,10 +42,10 @@ For anything beyond a small fix (typos, broken links), please open an issue firs
 
 1. Create a branch off `main` for your change.
 2. Make your change and verify it locally:
-   - Website changes: `zensical serve` and check the page in a browser.
-   - PDF-affecting changes: run `zensical build --clean --strict`, then `prodockit pdf`, and check `docs/site_documentation.pdf`.
+   - Website changes: `pdk serve` and check the page in a browser.
+   - PDF-affecting changes: run `pdk build --clean --strict`, then `prodockit pdf`, and check `docs/site_documentation.pdf`.
    - Prose changes: optionally run `vale docs/` if you have [Vale](https://vale.sh/) installed (see [Install vale to check for grammar, spelling, and style issues](https://buckwem.github.io/prodockit-userguide/additionaltooling/) in the User Guide); it's not enforced in CI.
-   - Before opening a pull request with website or documentation changes, make sure the strict website build has completed before the PDF build. Keep `zensical serve` for interactive previewing; the strict build additionally fails on broken internal links, missing anchors, and other validation warnings.
+   - Before opening a pull request with website or documentation changes, make sure the strict website build has completed before the PDF build. Keep `pdk serve` for interactive previewing; the strict build additionally fails on broken internal links, missing anchors, and other validation warnings.
 3. Open a pull request against `main`. `main` is protected, so all changes - including from maintainers - go through a reviewed PR.
 4. Reference the issue your PR addresses (e.g. `Fixes #123`) where applicable.
 
