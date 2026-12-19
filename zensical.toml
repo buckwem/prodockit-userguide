@@ -126,6 +126,7 @@ example = "fontawesome/solid/flask"
 quote = "fontawesome/solid/quote-left"
 
 [project.extra]
+pdk_build_mode = "portable"
 
 # Reference/acronym/glossary list spacing - kept in sync with
 # prodockit-template's own copies so acronyms.md/glossary.md/references.md
