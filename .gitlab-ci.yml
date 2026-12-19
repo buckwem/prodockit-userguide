@@ -80,7 +80,7 @@ pages:
     - pdk build --clean --strict
     # The PDF consumes this completed analytics-free site, then adds the
     # finished file to public/ without another Zensical build.
-    - pdk pdf
+    - prodockit pdf
     - cp public/site_documentation.pdf docs/site_documentation.pdf
     # These check the *built* PDF, so they run after both builds - they fail
     # the pipeline if a Mermaid diagram or a formula reached it as raw source

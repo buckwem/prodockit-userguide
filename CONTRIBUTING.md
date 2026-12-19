@@ -43,7 +43,7 @@ For anything beyond a small fix (typos, broken links), please open an issue firs
 1. Create a branch off `main` for your change.
 2. Make your change and verify it locally:
    - Website changes: `pdk serve` and check the page in a browser.
-   - PDF-affecting changes: run `pdk build --clean --strict`, then `prodockit pdf`, and check `docs/site_documentation.pdf`.
+   - PDF-affecting changes: run `pdk build --clean --strict`, then `prodockit pdf`, and check `public/site_documentation.pdf`.
    - Prose changes: optionally run `vale docs/` if you have [Vale](https://vale.sh/) installed (see [Install vale to check for grammar, spelling, and style issues](https://buckwem.github.io/prodockit-userguide/additionaltooling/) in the User Guide); it's not enforced in CI.
    - Before opening a pull request with website or documentation changes, make sure the strict website build has completed before the PDF build. Keep `pdk serve` for interactive previewing; the strict build additionally fails on broken internal links, missing anchors, and other validation warnings.
 3. Open a pull request against `main`. `main` is protected, so all changes - including from maintainers - go through a reviewed PR.

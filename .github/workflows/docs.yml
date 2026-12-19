@@ -119,7 +119,7 @@ jobs:
       - run: pdk build --clean --strict
       # The PDF renderer consumes the completed website and then mirrors the
       # finished PDF into public/ without rebuilding or cleaning the site.
-      - run: pdk pdf
+      - run: prodockit pdf
       - run: cp public/site_documentation.pdf docs/site_documentation.pdf
       # After the builds, since these tests check the built PDF - they fail
       # the deploy if a Mermaid diagram or a formula reached it as raw

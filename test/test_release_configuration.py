@@ -43,7 +43,7 @@ def test_required_tool_versions_match_the_supported_renderers() -> None:
 
     versions = tomllib.loads(_text(".prodockit-toolchain.toml"))["versions"]
     pdf_requirements = _text("pdf-requirements.txt")
-    assert f"prodockit>={versions['prodockit']}" in requirements
+    assert f"prodockit[portable]>={versions['prodockit']}" in requirements
     assert f"prodockit[testing]>={versions['prodockit']}" in test_requirements
     assert "prodockit[index]" not in requirements
     assert "weasyprint" not in requirements

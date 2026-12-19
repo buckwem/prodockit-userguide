@@ -64,13 +64,13 @@ The \index{Build!website and PDF} process builds the website first, then uses
 that completed output to build the PDF:
 
 ``` bash
-zensical build --clean --strict
+pdk build --clean --strict
 prodockit pdf
 ```
 
 The outputs are:
 
-- `docs/site_documentation.pdf` — the finished PDF.
+- `public/site_documentation.pdf` — the finished PDF.
 - `public/` — the complete website ready to publish.
 
 `--clean` prevents files removed from the source remaining in the website.
@@ -293,7 +293,7 @@ the same release.
 //// step | Rebuild and test
 
 ``` bash
-zensical build --clean --strict
+pdk build --clean --strict
 prodockit pdf
 ```
 
@@ -365,7 +365,7 @@ Run these \index{Build!checks} before publishing a release or after changing bui
 prodockit sync-repo --check
 prodockit pins --check --offline
 prodockit config --check
-zensical build --clean --strict
+pdk build --clean --strict
 prodockit pdf
 ```
 
