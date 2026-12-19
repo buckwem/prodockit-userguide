@@ -24,8 +24,6 @@ jobs:
         variant: [canonical, surrey]
     env:
       CI_SERVER_HOST: ${{ matrix.variant == 'surrey' && 'gitlab.surrey.ac.uk' || '' }}
-      # Clear once the reviewed Prodockit wheel is available on PyPI.
-      PRODOCKIT_CANDIDATE_SHA: 0a624c8a955bd4e9ceade952490ef8d7116c9085
     steps:
       - name: Install build prerequisites
         run: |
@@ -37,10 +35,8 @@ jobs:
       - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
       - name: Install the documentation toolchain
         run: |
-          if [ -n "$PRODOCKIT_CANDIDATE_SHA" ]; then
-            python -m pip install "prodockit @ git+https://github.com/buckwem/prodockit-extensions.git@$PRODOCKIT_CANDIDATE_SHA"
-          fi
-          python -m pip install "prodockit[portable]" -r requirements.txt -r testrequirements.txt
+          python -m pip install -r requirements.txt -r testrequirements.txt
+          pdk --version
       - run: pdk pins --check --offline
       - name: Prepare the Surrey navigation and documentation
         if: matrix.variant == 'surrey'
