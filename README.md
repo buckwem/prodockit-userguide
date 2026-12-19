@@ -37,7 +37,7 @@ This content used to live in `docs/starthere/` inside prodockit-template itself,
 ## Building locally
 
 This guide is based on [template 0.0.75](https://github.com/buckwem/prodockit-template/releases/tag/0.0.75)
-and requires Prodockit 0.81.0 or newer. `.prodockit-template` records the
+and requires Prodockit 0.100.0 or newer. `.prodockit-template` records the
 reviewed template revision; the guide retains its own publishing workflows,
 branding, bibliography and content.
 The exact supported renderer combination is recorded in `.prodockit-toolchain.toml`.
@@ -46,7 +46,7 @@ The exact supported renderer combination is recorded in `.prodockit-toolchain.to
 python3.14 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-zensical serve
+pdk serve
 ```
 
 On Windows, create the environment with `py -3.14 -m venv .venv` and activate

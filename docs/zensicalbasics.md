@@ -285,8 +285,9 @@ $$
 \cos x=\sum_{k=0}^{\infty}\frac{(-1)^k}{(2k)!}x^{2k}
 $$
 
-MathJax renders the website copy and prodockit's optional maths tool renders the
-PDF copy. Both must be installed for consistent output. Use
+The website renders formulas with MathJax in the browser. The first maths
+PDF build downloads and verifies Prodockit's managed Node.js and MathJax
+runtimes, then caches them in the project. Use
 [the editing help](startediting.md#mermaid-or-mathematics-appears-as-source-text)
 if the formula appears as raw TeX.
 

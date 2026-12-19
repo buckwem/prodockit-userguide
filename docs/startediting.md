@@ -1036,7 +1036,7 @@ build the PDF locally before committing. If the build failed, wait for a
 successful pipeline before trusting the published file.
 
 !!! warning "The first build takes longer than you'd expect"
-    Every build installs the whole toolchain from scratch - Node.js, Chrome, Pandoc, the Python environment - so even a routine rebuild takes several minutes, and the very first one on a fresh project can easily run into the mid-teens. A blank page or a 404 on your first visit almost always means the build simply hasn't finished yet, not that something is broken.
+    The first build sets up the Python environment and prepares the PDF runtimes. Later builds can reuse a valid runtime cache. If you see a blank page or a 404 on your first visit, check whether the publishing job is still running.
 
     Check first, rather than refreshing a page that hasn't been built yet: **Build > Pipelines** in the sidebar on GitLab, or the **Actions** tab on GitHub. A running pipeline or workflow shows a spinner or a yellow dot; wait for it to turn green.
 

@@ -115,14 +115,14 @@ def test_command_fails_clearly_without_a_valid_id(tmp_path: Path) -> None:
 
 def test_deployment_applies_the_overlay_after_reusable_checks() -> None:
     workflow = (ROOT / ".github" / "workflows" / "docs.yml").read_text(encoding="utf-8")
-    reusable_build = "zensical build --clean --strict"
+    reusable_build = "pdk build --clean --strict"
     reusable_tests = "python -m pytest test/ -v"
     canonical_config = (
         "python tools/canonical_site_config.py zensical.toml "
         '.zensical-canonical.toml "$GOOGLE_ANALYTICS_ID"'
     )
     canonical_build = (
-        "zensical build --config-file .zensical-canonical.toml --clean --strict"
+        "pdk build --config-file .zensical-canonical.toml --clean --strict"
     )
     canonical_check = "python tools/check_canonical_site.py public/index.html"
 

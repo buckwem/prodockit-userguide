@@ -64,13 +64,13 @@ The \index{Build!website and PDF} process builds the website first, then uses
 that completed output to build the PDF:
 
 ``` bash
-zensical build --clean --strict
+pdk build --clean --strict
 prodockit pdf
 ```
 
 The outputs are:
 
-- `docs/site_documentation.pdf` — the finished PDF.
+- `public/site_documentation.pdf` — the finished PDF.
 - `public/` — the complete website ready to publish.
 
 `--clean` prevents files removed from the source remaining in the website.
@@ -88,8 +88,8 @@ covers the website command in detail.
 
 \index{Build!Diagram and maths rendering} needs no npm packages or browser for
 the PDF. Prodockit downloads and verifies project-local Mermaid and MathJax
-runtimes on first use. PDF maths needs Node.js on `PATH` to run MathJax's SVG
-adapter; the website uses Zensical's MathJax configuration and a browser CDN.
+runtimes on first use. For PDF maths, Prodockit also prepares a pinned Node.js
+executable in the project cache. The website loads MathJax in the browser.
 
 To prepare all PDF components ahead of the first build, run:
 
@@ -97,8 +97,7 @@ To prepare all PDF components ahead of the first build, run:
 pdk pdf --prepare all
 ```
 
-A document with no maths does not need Node.js for PDF rendering. Ordinary
-`pdk pdf` prepares only the components it uses.
+An ordinary `pdk pdf` build prepares only the components the document uses.
 
 !!! warning "Inspect the output, not only the exit code"
     Missing renderers can leave Mermaid definitions or TeX source visible in
@@ -294,7 +293,7 @@ the same release.
 //// step | Rebuild and test
 
 ``` bash
-zensical build --clean --strict
+pdk build --clean --strict
 prodockit pdf
 ```
 
@@ -366,7 +365,7 @@ Run these \index{Build!checks} before publishing a release or after changing bui
 prodockit sync-repo --check
 prodockit pins --check --offline
 prodockit config --check
-zensical build --clean --strict
+pdk build --clean --strict
 prodockit pdf
 ```
 
